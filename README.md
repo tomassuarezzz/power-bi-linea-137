@@ -4,7 +4,7 @@ Proyecto académico individual de Coderhouse, realizado en 2024. Preparé los da
 
 ## Tablero interactivo
 
-[Abrir la versión web](https://tomassuarezzz.github.io/power-bi-linea-137/). Permite filtrar por año y tipo registrado, y recalcula el total y la distribución mensual. Se construyó a partir de los mismos 8.283 casos de la entrega, agrupados por mes y categoría. Las capturas de abajo corresponden al informe original de Power BI.
+[Abrir la versión web](https://tomassuarezzz.github.io/power-bi-linea-137/). Incluye Portada, Información general, Víctimas, Agresores y Violencia. Se construyó con los mismos 8.283 casos de la entrega, agrupados por mes y categoría. Admite un rango mensual y un filtro de categoría por vista. Los grupos pequeños se omiten o agrupan, por lo que los desgloses pueden diferir de las capturas originales. La página Violencia usa indicadores calculados a partir de categorías, y la vista de Agresores cuenta casos por vínculo.
 
 ## Qué analiza
 
