@@ -2,6 +2,10 @@
 
 Proyecto académico individual de Coderhouse, realizado en 2024. Preparé los datos, construí el modelo, definí las medidas en DAX y diseñé el informe en Power BI.
 
+## Tablero interactivo
+
+[Abrir la versión web](https://tomassuarezzz.github.io/power-bi-linea-137/). Permite filtrar por año y tipo registrado, y recalcula el total y la distribución mensual. Se construyó a partir de los mismos 8.283 casos de la entrega, agrupados por mes y categoría. Las capturas de abajo corresponden al informe original de Power BI.
+
 ## Qué analiza
 
 El informe permite explorar la evolución mensual de los llamados atendidos, consultar los indicadores generales y comparar los tipos de violencia reportados. Incluye páginas de detalle sobre víctimas y agresores, con filtros por fecha y género.

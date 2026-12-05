@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Línea 137 | Informe interactivo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#17322a;font:1rem/1.5 system-ui,sans-serif}main{max-width:66rem;margin:auto;padding:clamp(1rem,4vw,3rem)}header{border-bottom:1px solid #b6cbc2;padding-bottom:1rem}h1{font:normal clamp(2rem,5vw,3.6rem)/1.05 Georgia,serif;margin:.3em 0}h2{margin-top:0}a{color:#125943}fieldset{display:flex;gap:1rem;flex-wrap:wrap;border:0;margin:0;padding:1.3rem 0}label{display:grid;gap:.25rem;font-weight:bold}select,button{font:inherit;padding:.5rem;border:1px solid #52786a;border-radius:.3rem;background:white;color:#17322a}button{align-self:end;cursor:pointer}section{background:white;border:1px solid #b6cbc2;border-radius:.65rem;padding:1rem;margin-block:1rem}.total{font-size:2rem;font-weight:bold}ol{list-style:none;margin:0;padding:0}.row{display:grid;grid-template-columns:minmax(5.5rem,1fr) minmax(3rem,3fr) 4rem;align-items:center;gap:.5rem;margin:.32rem 0}.track{background:#e9f0ec;height:.85rem;border-radius:.2rem}.bar{height:100%;background:#21785b;border-radius:.2rem}.number{text-align:right;font-variant-numeric:tabular-nums}.muted{color:#466257}footer{margin-top:1.7rem}summary{cursor:pointer;color:#125943}
+</style>
+<main>
+<header><p>Power BI · Proyecto académico 2024</p><h1>Llamados por violencia familiar</h1><p>Versión web del análisis de la Línea 137. Enero de 2023 a abril de 2024.</p></header>
+<fieldset><legend>Filtros del informe</legend>
+<label>Año<select id="year"><option value="">Todos</option><option>2023</option><option>2024</option></select></label>
+<label>Tipo registrado<select id="type"><option value="">Todos</option><option value="0">Psicológica</option><option value="1">Física y psicológica</option><option value="2">Otras categorías y no aplica</option></select></label>
+<button id="reset" type="button">Limpiar filtros</button></fieldset>
+<section aria-live="polite"><div class="total" id="total"></div><div>Llamados en la selección</div></section>
+<section><h2>Llamados por mes</h2><ol id="months"></ol></section>
+<section><h2>Tipos registrados</h2><ol id="types"></ol><p class="muted">Las categorías menos frecuentes y las entradas «No aplica» se reúnen en un mismo grupo.</p></section>
+<details><summary>Metodología</summary><p>Conteo de casos únicos en la tabla de la entrega académica. Los datos se agruparon por mes y categoría. La versión web se concentra en los llamados y los tipos registrados.</p></details>
+<footer><a href="https://github.com/tomassuarezzz/power-bi-linea-137">Ficha y capturas originales</a> · <a href="https://datos.jus.gob.ar/dataset/linea-137-victimas-de-violencia-familiar">Fuente oficial</a></footer>
+</main>
+<script>
+const data = [["2023-01", [154, 140, 92]], ["2023-02", [227, 178, 153]], ["2023-03", [195, 193, 156]], ["2023-04", [161, 140, 105]], ["2023-05", [165, 155, 113]], ["2023-06", [175, 159, 156]], ["2023-07", [174, 170, 117]], ["2023-08", [184, 168, 137]], ["2023-09", [221, 177, 119]], ["2023-10", [221, 177, 180]], ["2023-11", [273, 168, 156]], ["2023-12", [225, 193, 195]], ["2024-01", [269, 216, 214]], ["2024-02", [249, 209, 185]], ["2024-03", [224, 184, 194]], ["2024-04", [121, 70, 76]]];
+const groups = ["Psicológica", "Física y psicológica", "Otras categorías y no aplica"];
+const number = new Intl.NumberFormat("es-AR");
+const month = new Intl.DateTimeFormat("es-AR", {month:"short", year:"numeric", timeZone:"UTC"});
+const yearFilter = document.querySelector("#year");
+const typeFilter = document.querySelector("#type");
+function renderBars(target, values) {
+  const max = Math.max(1, ...values.map(([, count]) => count));
+  target.replaceChildren(...values.map(([label, count]) => {
+    const row = document.createElement("li");
+    row.className = "row";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const track = document.createElement("span");
+    track.className = "track";
+    track.setAttribute("aria-hidden", "true");
+    const bar = document.createElement("span");
+    bar.className = "bar";
+    bar.style.display = "block";
+    bar.style.width = (count / max * 100) + "%";
+    track.append(bar);
+    const value = document.createElement("span");
+    value.className = "number";
+    value.textContent = number.format(count);
+    row.append(name, track, value);
+    return row;
+  }));
+}
+function update() {
+  const rows = data.filter(([period]) => !yearFilter.value || period.startsWith(yearFilter.value));
+  const selected = typeFilter.value === "" ? [0, 1, 2] : [Number(typeFilter.value)];
+  const totals = selected.map(index => [groups[index], rows.reduce((sum, [, counts]) => sum + counts[index], 0)]);
+  document.querySelector("#total").textContent = number.format(totals.reduce((sum, [, count]) => sum + count, 0));
+  renderBars(document.querySelector("#months"), rows.map(([period, counts]) => [
+    month.format(new Date(period + "-01T00:00:00Z")),
+    selected.reduce((sum, index) => sum + counts[index], 0)
+  ]));
+  renderBars(document.querySelector("#types"), totals);
+}
+yearFilter.addEventListener("change", update);
+typeFilter.addEventListener("change", update);
+document.querySelector("#reset").addEventListener("click", () => {
+  yearFilter.value = "";
+  typeFilter.value = "";
+  update();
+});
+update();
+</script>
+</html>
